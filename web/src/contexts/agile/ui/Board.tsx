@@ -1,3 +1,4 @@
+import { priorityLabel, typeLabel } from "../../../shared/i18n/labels";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type DragEvent, useState } from "react";
 import { Link } from "react-router-dom";
@@ -171,8 +172,8 @@ export function Board({
               }}
             >
               <div className="card-head">
-                <span className={`type type-${i.type}`}>{i.type}</span>
-                <span className={`prio prio-${i.priority}`} aria-label={t("Priority: {priority}", { priority: i.priority })} title={t("Priority: {priority}", { priority: i.priority })} />
+                <span className={`type type-${i.type}`}>{typeLabel(t, i.type)}</span>
+                <span className={`prio prio-${i.priority}`} aria-label={t("Priority: {priority}", { priority: priorityLabel(t, i.priority) })} title={t("Priority: {priority}", { priority: priorityLabel(t, i.priority) })} />
               </div>
               <button type="button" className="card-open" onClick={() => onOpen?.(i.key)}>
                 {i.title}
